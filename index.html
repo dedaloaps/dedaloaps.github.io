@@ -17,19 +17,35 @@
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"><span id="prog"></span></div>
 <header class="top">
   <a class="brand" href="#inizio" aria-label="Dedalo, torna all'inizio">
     <img src="assets/sigillo-blu-s.webp" alt="" width="30" height="33">
     <span>DEDALO</span>
   </a>
-  <nav aria-label="Sezioni">
-    <a href="#chi-siamo">Chi siamo</a>
-    <a href="#comparti">Comparti</a>
-    <a href="#progetti">Progetti</a>
-    <a href="#nome">Il nome</a>
-    <a href="#contatti">Contatti</a>
-  </nav>
+  <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button>
 </header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Sezioni del sito">
+    <ol>
+      <li><a href="#inizio"><small>01</small>Inizio</a></li>
+      <li><a href="#video"><small>02</small>Video</a></li>
+      <li><a href="#chi-siamo"><small>03</small>Chi siamo</a></li>
+      <li><a href="#comparti"><small>04</small>I comparti</a></li>
+      <li><a href="#progetti"><small>05</small>Progetti</a></li>
+      <li><a href="#nome"><small>06</small>Perché Dedalo</a></li>
+      <li><a href="#partecipa"><small>07</small>Partecipa</a></li>
+      <li><a href="#contatti"><small>08</small>Contatti</a></li>
+    </ol>
+  </nav>
+  <div class="menu-side">
+    <a href="https://dedaloaps.github.io/dedalo-app/">Area soci (app) ↗</a>
+    <a href="verifica/">Verifica tessera socio</a>
+    <a href="privacy.html">Privacy</a>
+    <p>Esplorazione · Ricerca storica<br>Erice (TP)</p>
+  </div>
+</div>
 
 <main id="inizio">
 
@@ -39,10 +55,30 @@
   <p class="sub">Esplorazione · Ricerca storica</p>
   <p class="claim">Inseguiamo il tempo che fu</p>
   <p class="claim2">Riportiamo la storia in superficie</p>
-  <a class="btn" href="#contatti">Esplora con noi</a>
+  <div class="hero-act"><a class="btn" href="#video">▶ Guarda il video</a><a class="btn ghost" href="#partecipa">Esplora con noi</a></div>
+  <a class="scrolldown" href="#video" aria-label="Scorri">↓</a>
 </section>
 
-<section id="chi-siamo" class="wrap">
+<section id="video" class="videoband">
+  <div class="wrap">
+    <h2>Dedalo in movimento</h2>
+    <p class="lead">Scegli il formato: verticale per il telefono, orizzontale per lo schermo grande.</p>
+    <div class="seg" role="tablist" aria-label="Formato video">
+      <button role="tab" aria-selected="true" data-fmt="v">Verticale 9:16</button>
+      <button role="tab" aria-selected="false" data-fmt="h">Orizzontale 16:9</button>
+    </div>
+    <div class="player v" id="player">
+      <button class="poster" data-v="1b0bS6vpRDuaKyDxx7VCmfjT_qEqzk9f1" data-h="1MwU5HLLzUhVdMM-k3sBUb6tN9n53iy0D" aria-label="Riproduci il video">
+        <img src="assets/sigillo-chiaro.webp" alt="" width="109" height="120">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="pt" id="vidTitle">Reel di presentazione</span>
+      </button>
+    </div>
+    <p class="vnote">Il video viene caricato da Google Drive solo quando premi ▶. <a id="vidLink" href="https://drive.google.com/file/d/1b0bS6vpRDuaKyDxx7VCmfjT_qEqzk9f1/view" target="_blank" rel="noopener">Apri su Google Drive ↗</a></p>
+  </div>
+</section>
+
+<section id="chi-siamo" class="wrap reveal">
   <h2>Chi siamo</h2>
   <p>Dedalo – Esplorazione e Ricerca Storica è un'associazione di promozione sociale del Terzo settore, costituita a Erice il 3 dicembre 2026.</p>
   <p>Esploriamo e documentiamo il patrimonio storico del Trapanese e della Sicilia occidentale: luoghi sotterranei, strutture militari, relitti e siti sommersi, opere dell'uomo dimenticate. Lavoriamo sul campo, sott'acqua e dall'alto, e ogni informazione che pubblichiamo poggia su fonti verificate e documenti d'archivio.</p>
@@ -52,47 +88,59 @@
 <section id="comparti" class="band">
   <div class="wrap">
     <h2>I comparti</h2>
-    <p class="lead">Quattro comparti, con i nomi della storia di Dedalo.</p>
+    <p class="lead">Quattro comparti, con i nomi della storia di Dedalo. Tocca una scheda per scoprire il mito.</p>
     <div class="grid">
-      <article class="card">
+      <article class="card flip" tabindex="0" role="button" aria-pressed="false">
+        <div class="fr">
         <h3>Thalassa</h3>
         <p class="tag">Sott'acqua</p>
         <p>Documentazione di relitti, reperti e siti sommersi: rilievo, fotogrammetria e restituzione dei dati, anche per la realtà aumentata.</p>
+        </div>
+        <div class="bk"><p class="tag">Il mito</p><p>Il mare che Dedalo e Icaro sorvolarono fuggendo da Creta, l'isola del Labirinto.</p></div>
       </article>
-      <article class="card">
+      <article class="card flip" tabindex="0" role="button" aria-pressed="false">
+        <div class="fr">
         <h3>Icaro</h3>
         <p class="tag">Dall'alto</p>
         <p>Riprese aeree con drone e sorvoli con piloti certificati, per leggere i luoghi dall'alto e documentarne lo stato.</p>
+        </div>
+        <div class="bk"><p class="tag">Il mito</p><p>Il figlio di Dedalo, che volò con le ali di cera e piume. Noi voliamo con prudenza, e con il drone.</p></div>
       </article>
-      <article class="card">
+      <article class="card flip" tabindex="0" role="button" aria-pressed="false">
+        <div class="fr">
         <h3>Iapige</h3>
         <p class="tag">Le opere dell'uomo</p>
         <p>Documentazione tecnica di costruzioni e infrastrutture storiche: rilievi, schede e archivio dei dati raccolti.</p>
+        </div>
+        <div class="bk"><p class="tag">Il mito</p><p>Per Strabone era figlio di Dedalo e capostipite degli Iapigi, le genti dell'Italia meridionale.</p></div>
       </article>
-      <article class="card">
+      <article class="card flip" tabindex="0" role="button" aria-pressed="false">
+        <div class="fr">
         <h3>Arianna</h3>
         <p class="tag">Sicurezza</p>
         <p>Il filo che riporta fuori: protocolli, attrezzature e dispositivi di protezione per ogni nostra attività di esplorazione.</p>
+        </div>
+        <div class="bk"><p class="tag">Il mito</p><p>Il filo che permise a Teseo di uscire dal Labirinto: per noi è la sicurezza che riporta tutti fuori.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="progetti" class="wrap">
+<section id="progetti" class="wrap reveal">
   <h2>Dove stiamo lavorando</h2>
-  <div class="list">
-    <div class="item">
-      <h3>Sistema bellico</h3>
+  <div class="list acc">
+    <details class="item">
+      <summary><h3>Sistema bellico</h3></summary>
       <p>Aeroporti, batterie, casematte e depositi della Seconda guerra mondiale nel Trapanese: ricostruiamo la loro storia attraverso gli archivi italiani e stranieri e li documentiamo sul campo.</p>
-    </div>
-    <div class="item">
-      <h3>Trapani Secret <span class="muted">(sotterranea)</span></h3>
+    </details>
+    <details class="item">
+      <summary><h3>Trapani Secret <span class="muted">(sotterranea)</span></h3></summary>
       <p>Un progetto sui luoghi sotto la città. Ne parleremo presto.</p>
-    </div>
-    <div class="item">
-      <h3>Relitti sommersi</h3>
+    </details>
+    <details class="item">
+      <summary><h3>Relitti sommersi</h3></summary>
       <p>Relitti di navi e aerei nei mari della Sicilia occidentale: identificazione, documentazione e tutela.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -105,7 +153,20 @@
   </div>
 </section>
 
-<section id="contatti" class="wrap">
+<section id="partecipa" class="band">
+  <div class="wrap">
+    <h2>Partecipa</h2>
+    <p class="lead">Ci sono più modi per entrare nel Labirinto con noi.</p>
+    <div class="steps">
+      <div class="step reveal"><b>1</b><h3>Diventa socio</h3><p>Scrivici: ti mandiamo la domanda di ammissione. Il Consiglio Direttivo la esamina e ti rilascia la tessera.</p></div>
+      <div class="step reveal"><b>2</b><h3>Segnala un luogo</h3><p>Conosci un rifugio, una casamatta, un relitto o un sito dimenticato? Raccontacelo: verifichiamo le fonti e lo documentiamo.</p></div>
+      <div class="step reveal"><b>3</b><h3>Collabora</h3><p>Associazioni, scuole, università ed enti: progettiamo insieme ricerche, uscite e attività di divulgazione.</p></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn" href="#contatti">Scrivici</a></p>
+  </div>
+</section>
+
+<section id="contatti" class="wrap reveal">
   <h2>Contatti</h2>
   <p class="lead">Vuoi partecipare alle nostre attività, diventare socio o proporci una collaborazione? Scrivici.</p>
   <div class="contacts">
@@ -126,6 +187,8 @@
     <p class="links"><a href="verifica/">Verifica tessera socio</a> · <a href="privacy.html">Privacy</a></p>
   </div>
 </footer>
+<a class="totop" id="toTop" href="#inizio" aria-label="Torna su" hidden>↑</a>
+<script src="assets/sito.js" defer></script>
 
 </body>
 </html>
