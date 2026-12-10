@@ -46,3 +46,18 @@
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 })();
+// rilievi 3D: carica il visualizzatore solo al tocco
+(() => {
+  let mvLoad = null;
+  const load = () => mvLoad || (mvLoad = new Promise((ok, ko) => { const s = document.createElement("script"); s.type = "module"; s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"; s.onload = ok; s.onerror = () => { mvLoad = null; ko(); }; document.head.append(s); }));
+  document.querySelectorAll(".mvp").forEach(b => b.addEventListener("click", () => {
+    const box = b.parentElement, pt = b.querySelector(".pt"); pt.textContent = "Caricamento…";
+    load().then(() => {
+      const m = document.createElement("model-viewer");
+      m.setAttribute("src", b.dataset.src); m.setAttribute("alt", b.dataset.alt); m.setAttribute("poster", b.querySelector("img").src);
+      ["camera-controls", "auto-rotate", "ar"].forEach(a => m.setAttribute(a, ""));
+      m.setAttribute("touch-action", "pan-y"); m.setAttribute("shadow-intensity", "0.6"); m.setAttribute("exposure", "1.15"); m.setAttribute("camera-orbit", "35deg 60deg auto");
+      box.textContent = ""; box.append(m);
+    }).catch(() => { pt.textContent = "Visualizzatore non disponibile: controlla la connessione e riprova."; });
+  }));
+})();
