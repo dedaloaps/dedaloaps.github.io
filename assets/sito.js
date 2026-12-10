@@ -46,12 +46,3 @@
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 })();
-// sigillo: si inclina seguendo il dito, il mouse o il telefono
-(() => {
-  const w = document.getElementById("seal"); if (!w || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const set = (x, y) => { x = Math.max(-1, Math.min(1, x)); y = Math.max(-1, Math.min(1, y));
-    w.style.setProperty("--ry", (x * 16) + "deg"); w.style.setProperty("--rx", (-y * 16) + "deg");
-    w.style.setProperty("--gx", (30 + x * 35) + "%"); w.style.setProperty("--gy", (25 + y * 35) + "%"); };
-  addEventListener("pointermove", e => { const r = w.getBoundingClientRect(); set((e.clientX - r.left - r.width / 2) / (innerWidth / 2), (e.clientY - r.top - r.height / 2) / (innerHeight / 2)); }, { passive: true });
-  addEventListener("deviceorientation", e => { if (e.gamma == null) return; set(e.gamma / 30, (e.beta - 45) / 30); }, { passive: true });
-})();
