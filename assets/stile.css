@@ -169,3 +169,4 @@ p{margin:0 0 1em}
 .src a{color:var(--bronze)}
 .credit{font-size:.82rem;color:#8fa5b6!important;border-top:1px solid rgba(244,239,227,.15);padding-top:10px;margin-top:16px}
 @media (min-width:900px){.mv{position:sticky;top:84px}}
+.foot .copy{font-size:.78rem;opacity:.7;margin-top:10px}
