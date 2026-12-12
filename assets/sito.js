@@ -1,3 +1,13 @@
+// all'apertura la pagina parte sempre dall'inizio (Safari ricordava la posizione o l'ultima ancora)
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+(() => {
+  const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
+  const fromOtherPage = document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname !== location.pathname;
+  if (!(location.hash && fromOtherPage && nav === "navigate")) {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    scrollTo(0, 0); addEventListener("load", () => scrollTo(0, 0)); addEventListener("pageshow", () => scrollTo(0, 0));
+  }
+})();
 // Dedalo · sito: menu, video, interazioni
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -19,7 +29,10 @@
   const show = play => {
     player.className = "player " + fmt; link.href = "https://drive.google.com/file/d/" + ids[fmt] + "/view";
     player.textContent = "";
-    if (play) { const f = document.createElement("iframe"); f.src = "https://drive.google.com/file/d/" + ids[fmt] + "/preview"; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; f.title = titles[fmt]; player.append(f); }
+    if (play && fmt === "v") {                       // il reel 9:16 è sul sito: parte anche su iPhone
+      const v = document.createElement("video"); v.src = "assets/reel-9x16.mp4"; v.poster = "assets/reel-9x16.jpg";
+      v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.title = titles[fmt]; player.append(v); v.play().catch(() => {});
+    } else if (play) { const f = document.createElement("iframe"); f.src = "https://drive.google.com/file/d/" + ids[fmt] + "/preview"; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; f.title = titles[fmt]; player.append(f); }
     else { poster.querySelector(".pt").textContent = titles[fmt]; player.append(poster); }
   };
   poster.addEventListener("click", () => show(true));
