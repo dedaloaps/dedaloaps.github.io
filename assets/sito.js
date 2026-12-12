@@ -61,7 +61,7 @@
     }).catch(() => { pt.textContent = "Visualizzatore non disponibile: controlla la connessione e riprova."; });
   }));
 })();
-// apertura: la D si disegna sul sigillo originale, dall'esterno verso il centro, poi compaiono le scritte
+// apertura: la D si disegna sulla moneta d'oro esattamente come nel reel 9:16 (tempi presi fotogramma per fotogramma), poi compaiono le scritte
 (() => {
   const h = document.getElementById("hero"), cv = document.getElementById("sealCv"); if (!h || !cv) return;
   const wrap = cv.parentNode, steps = ["s1", "s2", "s3", "s4"];
@@ -70,7 +70,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return showAll();
   const safety = setTimeout(end, 9000);
   const img = s => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = s; });
-  Promise.all(["assets/sigillo-base.webp", "assets/sigillo-chiaro.webp", "assets/sigillo-t.png"].map(img)).then(([b, f, t]) => {
+  Promise.all(["assets/moneta-base.webp?v=2", "assets/moneta.webp?v=2", "assets/moneta-t.png?v=2"].map(img)).then(([b, f, t]) => {
     const W = cv.width, H = cv.height, x = cv.getContext("2d", { willReadFrequently: true });
     const px = i => { x.clearRect(0, 0, W, H); x.drawImage(i, 0, 0, W, H); return x.getImageData(0, 0, W, H); };
     const full = px(f).data, tm = px(t).data, out = px(b), o = out.data;
@@ -78,15 +78,14 @@
     for (let i = 0; i < tm.length; i += 4) { if (tm[i]) buckets[tm[i]].push(i); if (tm[i + 1] > 128) gold.push(i); }
     const base = Uint8ClampedArray.from(o);
     x.putImageData(out, 0, 0); wrap.classList.add("drawing");
-    const T0 = performance.now() + 500, DRAW = 3000, GOLD = 400, at = [4100, 4600, 5100, 5500];
+    const T0 = performance.now() + 300, FPS = 30, GOLD0 = 146 / 30 * 1000, GOLD = 400, at = [5300, 6000, 6600, 7000];
     let done = 0;
-    const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     const frame = now => {
       const e = now - T0;
       if (e > 0) {
-        const lim = Math.min(255, Math.floor(ease(Math.min(1, e / DRAW)) * 255));
+        const lim = Math.min(255, Math.floor(e / 1000 * FPS) + 1);
         for (; done < lim; ) for (const i of buckets[++done]) { o[i] = full[i]; o[i + 1] = full[i + 1]; o[i + 2] = full[i + 2]; o[i + 3] = full[i + 3]; }
-        const g = Math.max(0, Math.min(1, (e - DRAW) / GOLD));
+        const g = Math.max(0, Math.min(1, (e - GOLD0) / GOLD));
         if (g > 0) for (const i of gold) for (let k = 0; k < 4; k++) o[i + k] = base[i + k] + (full[i + k] - base[i + k]) * g;
         x.putImageData(out, 0, 0);
         at.forEach((ms, k) => { if (e >= ms) h.classList.add(steps[k]); });
