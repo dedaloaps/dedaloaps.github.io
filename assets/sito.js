@@ -61,3 +61,15 @@
     }).catch(() => { pt.textContent = "Visualizzatore non disponibile: controlla la connessione e riprova."; });
   }));
 })();
+// apertura: la D si disegna come nel reel, poi compaiono le scritte
+(() => {
+  const h = document.getElementById("hero"), v = document.getElementById("coinVid"); if (!h || !v) return;
+  const steps = ["s1", "s2", "s3", "s4"], at = [5.3, 6.0, 6.6, 7.0];
+  const showAll = () => steps.forEach(c => h.classList.add(c));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); showAll(); return; }
+  v.addEventListener("timeupdate", () => at.forEach((t, i) => { if (v.currentTime >= t - 0.05) h.classList.add(steps[i]); }));
+  v.addEventListener("ended", showAll);
+  const p = v.play(); if (p && p.catch) p.catch(showAll);           // autoplay bloccato (es. risparmio energetico): mostra subito tutto
+  setTimeout(() => { if (v.paused || v.currentTime < 0.2) showAll(); }, 1500);
+  setTimeout(showAll, 9000);                                          // sicurezza
+})();
