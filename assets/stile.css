@@ -171,11 +171,12 @@ p{margin:0 0 1em}
 @media (min-width:900px){.mv{position:sticky;top:84px}}
 .foot .copy{font-size:.78rem;opacity:.7;margin-top:10px}
 /* apertura: la D si disegna come nel reel */
-.coinwrap{filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
-.coin{width:min(230px,58vw);aspect-ratio:1;clip-path:circle(48.6% at 50% 50%);background:#0b2a44}
-.coin video{width:100%;height:100%;display:block;object-fit:cover}
-.hero.intro>*:not(.coinwrap){opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
-.hero.intro>.coinwrap{opacity:0;animation:coinIn .6s ease forwards}
+.sealwrap{position:relative;width:min(230px,58vw);animation:float 7s ease-in-out infinite}
+.sealwrap .seal{width:100%;display:block;animation:none}
+.sealwrap canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));display:none}
+.sealwrap.drawing canvas{display:block}.sealwrap.drawing .seal{visibility:hidden}
+.hero.intro>*:not(.sealwrap){opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
+.hero.intro>.sealwrap{opacity:0;animation:coinIn .6s ease forwards,float 7s ease-in-out 1s infinite}
 @keyframes coinIn{to{opacity:1}}
 .hero.intro.s1>h1,.hero.intro.s2>.sub,.hero.intro.s3>.claim,.hero.intro.s3>.claim2,.hero.intro.s4>.hero-act,.hero.intro.s4>.scrolldown{opacity:1;transform:none}
 .hero.intro.s4>.scrolldown{transform:translateX(-50%)}
