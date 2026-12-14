@@ -30,7 +30,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     player.className = "player " + fmt; link.href = "https://drive.google.com/file/d/" + ids[fmt] + "/view";
     player.textContent = "";
     if (play && fmt === "v") {                       // il reel 9:16 è sul sito: parte anche su iPhone
-      const v = document.createElement("video"); v.src = "assets/reel-9x16.mp4"; v.poster = "assets/reel-9x16.jpg";
+      const v = document.createElement("video"); v.src = "assets/reel-9x16.mp4?v=audio"; v.poster = "assets/reel-9x16.jpg";
       v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.title = titles[fmt]; player.append(v); v.play().catch(() => {});
     } else if (play) { const f = document.createElement("iframe"); f.src = "https://drive.google.com/file/d/" + ids[fmt] + "/preview"; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; f.title = titles[fmt]; player.append(f); }
     else { poster.querySelector(".pt").textContent = titles[fmt]; player.append(poster); }
