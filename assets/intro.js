@@ -1,0 +1,34 @@
+// intro del logo a tutto schermo, verticale 9:16 o orizzontale 16:9 secondo lo schermo, all'apertura. window.dedaloIntro si risolve con true se l'intro è stata vista o saltata,
+// con false se non è partita: in quel caso la pagina usa l'animazione della moneta.
+window.dedaloIntro = new Promise(done => {
+  const inner = document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname !== location.pathname;
+  if (inner || matchMedia("(prefers-reduced-motion: reduce)").matches) return done(false);
+  const root = document.documentElement, box = document.createElement("div"), v = document.createElement("video");
+  box.className = "introv"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Intro di Dedalo");
+  const pick = () => "assets/intro-" + (innerHeight >= innerWidth ? "9x16" : "16x9") + ".mp4?v=1";
+  v.src = pick(); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = "auto";
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+  const mk = (c, t) => { const b = document.createElement("button"); b.type = "button"; b.className = c; b.textContent = t; return b; };
+  const snd = mk("introv-b snd", "Attiva audio"), skip = mk("introv-b skip", "Salta");
+  box.append(v, snd, skip); document.body.prepend(box); root.classList.add("introv-on");
+  let over = false, started = false, swap = false;
+  const close = ok => {
+    if (over) return; over = true; clearTimeout(wait); clearTimeout(max);
+    root.classList.remove("introv-on"); box.classList.add("out"); done(ok);
+    removeEventListener("keydown", esc); removeEventListener("resize", turn); setTimeout(() => { v.pause(); v.removeAttribute("src"); v.load(); box.remove(); }, ok ? 800 : 250);
+  };
+  // se il telefono viene ruotato, continua dallo stesso punto con l'altro formato
+  const turn = () => { const u = pick(); if (over || v.getAttribute("src") === u) return; const t = v.currentTime; started = false; swap = true; v.src = u;
+    v.addEventListener("loadedmetadata", () => { v.currentTime = t; const q = v.play(); if (q) q.catch(() => {}); swap = false; }, { once: true }); };
+  addEventListener("resize", turn);
+  const esc = e => { if (e.key === "Escape") close(true); };
+  let wait = setTimeout(() => { if (!started) close(false); }, 5000), max = setTimeout(() => close(true), 25000);
+  v.addEventListener("playing", () => { started = true; });
+  v.addEventListener("ended", () => close(true)); v.addEventListener("error", () => close(started));
+  skip.addEventListener("click", () => close(true)); addEventListener("keydown", esc);
+  snd.addEventListener("click", () => {
+    if (v.muted) { v.muted = false; v.currentTime = 0; snd.textContent = "Togli audio"; v.play().catch(() => {}); }
+    else { v.muted = true; snd.textContent = "Attiva audio"; }
+  });
+  const p = v.play(); if (p) p.catch(() => { if (!swap) close(false); });
+});

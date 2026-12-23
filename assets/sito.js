@@ -81,6 +81,8 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const showAll = () => steps.forEach(c => h.classList.add(c));
   const end = () => { wrap.classList.remove("drawing"); showAll(); };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return showAll();
+  (window.dedaloIntro || Promise.resolve(false)).then(seen => { if (seen) return showAll(); draw(); });   // dopo l'intro la moneta è già completa
+  function draw() {
   const safety = setTimeout(end, 9000);
   const img = s => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = s; });
   Promise.all(["assets/moneta-base.webp?v=2", "assets/moneta.webp?v=2", "assets/moneta-t.png?v=2"].map(img)).then(([b, f, t]) => {
@@ -107,4 +109,5 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     };
     requestAnimationFrame(frame);
   }).catch(() => { clearTimeout(safety); end(); });
+  }
 })();
