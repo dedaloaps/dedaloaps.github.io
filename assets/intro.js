@@ -13,7 +13,7 @@ window.dedaloIntro = new Promise(done => {
   box.append(v, snd, skip); document.body.prepend(box); root.classList.add("introv-on");
   let over = false, started = false, swap = false, still = null, stillEnd = 0;
   const close = ok => {
-    if (over) return; over = true; clearTimeout(wait); clearTimeout(max); clearTimeout(stillEnd);
+    if (over) return; over = true; clearTimeout(wait); clearTimeout(max); clearTimeout(stillEnd); clearTimeout(slow);
     root.classList.remove("introv-on"); box.classList.add("out"); done(ok);
     removeEventListener("keydown", esc); removeEventListener("resize", turn); setTimeout(() => { v.pause(); v.removeAttribute("src"); v.load(); box.remove(); }, ok ? 800 : 250);
   };
@@ -22,8 +22,8 @@ window.dedaloIntro = new Promise(done => {
     v.addEventListener("loadedmetadata", () => { v.currentTime = t; const q = v.play(); if (q) q.catch(() => {}); swap = false; }, { once: true }); };
   addEventListener("resize", turn);
   const esc = e => { if (e.key === "Escape") close(true); };
-  let wait = setTimeout(() => { if (!started) close(false); }, 5000), max = setTimeout(() => close(true), 25000);
-  v.addEventListener("playing", () => { started = true; if (still) { still.remove(); still = null; } });
+  let slow = 0, wait = setTimeout(() => { if (!started) close(false); }, 9000), max = setTimeout(() => close(true), 25000);
+  v.addEventListener("playing", () => { if (still && v.muted) return v.pause(); started = true; clearTimeout(slow); if (still) { still.remove(); still = null; } });
   v.addEventListener("ended", () => close(true)); v.addEventListener("error", () => close(started));
   skip.addEventListener("click", () => close(true)); addEventListener("keydown", esc);
   // un tocco in qualsiasi punto (o su «Attiva audio») fa ripartire l'intro con la musica
@@ -39,4 +39,6 @@ window.dedaloIntro = new Promise(done => {
     still.onerror = () => close(false); still.src = pick(".webp");
   };
   const p = v.play(); if (p) p.catch(() => { if (!swap) animated(); });
+  // a volte l'iPhone non blocca il video ma nemmeno lo avvia: dopo poco si passa comunque all'immagine animata
+  slow = setTimeout(() => { if (!started) animated(); }, 1500);
 });
