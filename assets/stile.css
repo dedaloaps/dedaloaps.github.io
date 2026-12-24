@@ -192,3 +192,12 @@ p{margin:0 0 1em}
 .introv-b.snd{left:20px}.introv-b.skip{right:20px}
 .introv-b:focus-visible{outline:3px solid #C9963A;outline-offset:2px}
 .introv-on,.introv-on body{overflow:hidden}
+
+/* motto e citazione */
+.hero .motto{color:var(--bronze);text-wrap:balance}
+.hero .motto-t{opacity:.9;margin:0 0 1.3em}
+.cita{margin:0 0 1.8em;padding:4px 0 4px 20px;border-left:3px solid var(--bronze)}
+.cita p{font-family:Lora,Georgia,serif;font-style:italic;font-size:1.45rem;line-height:1.35;margin:0 0 .3em}
+.cita footer{color:var(--slate)}
+.cita cite{display:block;font-size:.88rem;font-style:normal;margin-top:.2em}
+.foot .fmotto{font-family:Lora,Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--bronze);margin:0 0 1em;text-wrap:balance}
