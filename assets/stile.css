@@ -215,3 +215,4 @@ p{margin:0 0 1em}
 .introv-gate{display:flex;flex-direction:column;align-items:center;gap:22px}
 .introv-gate img{width:min(46vw,220px);height:auto}
 .introv-gate p{margin:0 -.28em 14px 0;font-family:Lora,Georgia,serif;font-weight:600;font-size:2rem;letter-spacing:.28em;color:#F4EFE3}
+.introv-gate .btn{border:0;cursor:pointer;font:500 1.05rem Poppins,Helvetica,Arial,sans-serif}
