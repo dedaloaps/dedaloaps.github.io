@@ -111,3 +111,10 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   }).catch(() => { clearTimeout(safety); end(); });
   }
 })();
+
+// auguri: «Buon Natale», dal 1° gennaio «Buon 2027», dopo il 6 gennaio spariscono da soli
+(() => {
+  const a = document.getElementById("auguri"), t = Date.now(); if (!a || t >= Date.parse("2027-01-07T00:00:00+01:00")) return;
+  if (t >= Date.parse("2027-01-01T00:00:00+01:00")) a.firstElementChild.textContent = "Buon 2027";
+  a.hidden = false;
+})();
