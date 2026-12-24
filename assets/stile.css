@@ -210,9 +210,10 @@ p{margin:0 0 1em}
 .hero.intro.s4>.auguri{opacity:1;transform:none}
 .epi{margin:0 0 1.5em;padding:2px 0 2px 16px;border-left:3px solid var(--bronze);font-family:Lora,Georgia,serif;font-style:italic;font-size:1.25rem;line-height:1.45}
 
-/* schermata d'ingresso dell'intro */
-.introv.gate video,.introv.gate .introv-still,.introv.gate .snd{display:none}
-.introv-gate{display:flex;flex-direction:column;align-items:center;gap:22px}
-.introv-gate img{width:min(46vw,220px);height:auto}
-.introv-gate p{margin:0 -.28em 14px 0;font-family:Lora,Georgia,serif;font-weight:600;font-size:2rem;letter-spacing:.28em;color:#F4EFE3}
-.introv-gate .btn{border:0;cursor:pointer;font:500 1.05rem Poppins,Helvetica,Arial,sans-serif}
+/* il sigillo in home è un pulsante (intro.js) */
+.sealbtn{position:absolute;inset:0;z-index:2;padding:0;border:0;border-radius:50%;background:none;color:var(--bronze);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:chiama 2.8s ease-out 3s infinite}
+.sealbtn span{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font:500 .85rem Poppins,Helvetica,Arial,sans-serif;letter-spacing:.04em}
+.sealbtn:active{background:rgba(227,174,69,.22)}
+.sealbtn:focus-visible{outline:3px solid #E3AE45;outline-offset:5px}
+@keyframes chiama{0%{box-shadow:0 0 0 0 rgba(227,174,69,.6)}70%,100%{box-shadow:0 0 0 22px rgba(227,174,69,0)}}
+.hero h1{margin-top:1.15em}
