@@ -217,3 +217,11 @@ p{margin:0 0 1em}
 .sealbtn:focus-visible{outline:3px solid #E3AE45;outline-offset:5px}
 @keyframes chiama{0%{box-shadow:0 0 0 0 rgba(227,174,69,.6)}70%,100%{box-shadow:0 0 0 22px rgba(227,174,69,0)}}
 .hero h1{margin-top:1.15em}
+
+/* pulsante del sigillo ben riconoscibile e schermata d'ingresso */
+.sealwrap{margin-bottom:58px}
+.sealbtn span,.pill{display:inline-block;padding:11px 20px;border-radius:999px;background:#E3AE45;color:#061A2B;font:600 .95rem Poppins,Helvetica,Arial,sans-serif;letter-spacing:.01em;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.sealbtn span{top:calc(100% + 12px)}
+.ing-go{display:flex;flex-direction:column;align-items:center;gap:22px;background:none;border:0;color:#F4EFE3;cursor:pointer;padding:24px}
+.ing-go img{width:min(220px,56vw);height:auto}.ing-go b{font:600 2rem Poppins,Helvetica,Arial,sans-serif;letter-spacing:.22em;text-indent:.22em}
+.ing-go:focus-visible{outline:3px solid #E3AE45;outline-offset:6px;border-radius:24px}
